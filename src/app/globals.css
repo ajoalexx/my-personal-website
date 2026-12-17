@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #f5f3ed;
+  --surface-primary: #ffffff;
+  --surface-secondary: #eceae2;
+  --surface-accent: #e8e2d5;
+  --text-primary: #24251f;
+  --text-secondary: #77776d;
+  --accent-olive: #8a9678;
+  --border-subtle: #e5e2d9;
+}
+
+@theme inline {
+  --color-bg-main: var(--bg-main);
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-accent: var(--surface-accent);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent-olive: var(--accent-olive);
+  --color-border-subtle: var(--border-subtle);
+
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: #f5f3ed;
+  color: #24251f;
+}
+
+@keyframes bentoFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes olivePing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.bento-enter {
+  animation: bentoFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.olive-ping {
+  animation: olivePing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-enter,
+  .olive-ping {
+    animation: none !important;
+  }
+}
